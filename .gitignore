@@ -1,16 +1,16 @@
-# Compiled class file
+@'
+# ---------- Secrets (never commit) ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------- Java / Maven ----------
 *.class
-
-# Log file
 *.log
-
-# BlueJ files
 *.ctxt
-
-# Mobile Tools for Java (J2ME)
 .mtj.tmp/
-
-# Package Files #
 *.jar
 *.war
 *.nar
@@ -18,7 +18,47 @@
 *.zip
 *.tar.gz
 *.rar
-
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+target/
+!.mvn/wrapper/maven-wrapper.jar
+dependency-reduced-pom.xml
+
+# ---------- STS / Eclipse ----------
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+.springBeans
+.sts4-cache/
+bin/
+
+# ---------- IntelliJ ----------
+.idea/
+*.iml
+
+# ---------- Node / Angular ----------
+node_modules/
+dist/
+out-tsc/
+.angular/
+.nx/
+coverage/
+npm-debug.log*
+yarn-error.log*
+.npm/
+*.tsbuildinfo
+
+# ---------- VS Code (keep shared settings only) ----------
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+Desktop.ini
+'@ | Set-Content -Path .gitignore -Encoding utf8

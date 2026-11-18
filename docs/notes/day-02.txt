@@ -1,0 +1,26 @@
+docker volume is a place in the system where the container volume is mounted usually opt/var/docker. the container can be removed but the volume retains until manually deleted. once the container is up again and the volume is mounted. 
+
+1433:1433 the first number is the port of the localhost the local server the local system and the second number is the port of the container where the mssql is running
+
+schema not sure of the definition, but a database can hold multiple schemas and each schema can have multiple tables 
+
+GO is a batch operator where the sql tools know abt it to run the queries in batch process 
+
+identity (1,1) is a column property used beside int datatype to increment the column value without giving any user input, if any queries roll back or deleted the numbers keep on incrementing on the last value. its diff from GUID because that is 16 byte unique identifier datatype and can be default to increment or populate using newid() or newsequentialid()
+
+.env contains secrets as passwords to connect to the db so not required to push to git 
+
+varchar to choose if there is a fixed code like ascii a unicode, if a non unicode string literal has multiple language usage choose nvarchar
+
+decimal is exact and float is approximate 
+
+primary key is a bundle of unique constrains and not null. it identifies the each rows of a table. unique allows one null value. it should be combined with not null. 
+
+default applies when constraint default is used for a column. not sure on which scenarios 
+
+utc is common for all regions to store in a single format so easy to convert it. SYSUTCDATETIME gets the current utc time stamp
+
+foreign key references the column of another column in a table. kind of parent child. one to many. it prevents creating orphan rows.  
+
+name constraints for better understanding on error logs 
+
