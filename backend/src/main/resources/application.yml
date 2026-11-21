@@ -1,0 +1,30 @@
+# YAML: indentation (spaces only, never tabs) defines nesting. "key: value" pairs.
+spring:
+  application:
+    name: mortgagehub-backend
+
+  config:
+    # Reads ../.env (the repo-root file from Day 2) so the password lives in ONE place.
+    # "optional:" = do not fail if the file is missing. [.properties] = parse KEY=value lines.
+    # The path is relative to the working directory, which is the backend/ folder.
+    import: optional:file:../.env[.properties]
+
+  datasource:
+    # If you moved the host port to 14330, change 1433 below.
+    url: jdbc:sqlserver://localhost:1433;databaseName=MortgageHub;encrypt=true;trustServerCertificate=true
+    username: sa
+    password: ${MSSQL_SA_PASSWORD}   # ${...} = value of that property / environment variable
+
+  jpa:
+    hibernate:
+      # validate = at startup, check that entities match the real tables; never change the DB.
+      ddl-auto: validate
+      naming:
+        # Spring's default converts interestRate to interest_rate. Our columns are PascalCase
+        # (InterestRate), so use names exactly as written in the @Column annotations.
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    open-in-view: false
+    show-sql: true     # print the SQL Hibernate sends; great for learning
+
+server:
+  port: 8080
