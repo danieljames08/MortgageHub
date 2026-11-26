@@ -1,0 +1,9 @@
+.page { max-width: 640px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; }
+.card { border: 1px solid #d0d7de; border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+label { display: block; margin-top: 0.75rem; font-weight: 600; }
+input { display: block; width: 100%; padding: 0.4rem; margin-top: 0.25rem; box-sizing: border-box; }
+button { margin-top: 1rem; padding: 0.5rem 1rem; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.4rem; border-bottom: 1px solid #e5e7eb; }
+.field-error { color: #b42318; margin: 0.25rem 0 0; font-size: 0.9rem; }
+.api-error { color: #b42318; background: #fef3f2; border: 1px solid #fecdca; padding: 0.6rem 0.8rem; border-radius: 6px; }
