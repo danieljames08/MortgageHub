@@ -1,0 +1,72 @@
+<main class="page">
+  <h1>Loan products</h1>
+
+  <!-- CREATE FORM -->
+  <form [formGroup]="form" (ngSubmit)="submit()" class="card">
+    <h2>Add a product</h2>
+
+    <label>
+      Name
+      <input type="text" formControlName="name" />
+    </label>
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <p class="field-error">Name is required (max 100 characters).</p>
+    }
+
+    <label>
+      Interest rate (%)
+      <input type="number" step="0.01" formControlName="interestRate" />
+    </label>
+    @if (form.controls.interestRate.touched && form.controls.interestRate.invalid) {
+      <p class="field-error">Enter a rate between 0 and 99.99.</p>
+    }
+
+    <button type="submit" [disabled]="saving()">
+      {{ saving() ? 'Saving...' : 'Add product' }}
+    </button>
+  </form>
+
+  <!-- ERROR FROM THE API -->
+  @if (errorMessage(); as message) {
+    <p class="api-error" role="alert">{{ message }}</p>
+  }
+
+  <!-- LIST -->
+  <section class="card">
+    <h2>Products</h2>
+
+    @if (loading()) {
+      <p>Loading...</p>
+    } @else {
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Rate</th><th>Active</th><th>
+            <button (click)="clear()">Clear cart</button>
+          </th></tr>
+        </thead>
+        <tbody>
+          <!-- @for needs "track": a unique key so Angular can reuse rows efficiently.
+               Angular 14 equivalent: *ngFor="let p of products; trackBy: ..." -->
+          @for (p of products(); track p.id) {
+            @let inCart = cart.itemIds().has(p.id);
+            <tr>
+              <td>{{ p.name }}</td>
+              <td>{{ p.interestRate | number: '1.2-2' }}%</td>
+              <td>{{ p.active ? 'Yes' : 'No' }}</td>
+              <td>
+                <button (click)="addToCart(p)" [disabled]="inCart">{{inCart ? 'In cart' : 'Add to cart'}}</button>
+              </td>
+              <td>
+                <button (click)="delete(p)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="3">No products yet.</td></tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</main>
