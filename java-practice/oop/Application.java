@@ -1,5 +1,5 @@
 // ABSTRACTION: describes what every application has; subclasses supply the fee rule.
-public abstract class Application {
+public abstract class Application implements Submittable, Auditable{
     private final String applicantName;
     private long loanAmount;                 // whole rupees, to keep this lesson simple
     private String status = "DRAFT";         // only changed through submit()
@@ -34,12 +34,16 @@ public abstract class Application {
                 + ", amount " + loanAmount + ", status " + status;
     }
 
-    protected void submit(){
+    public void submit(){
         if (!this.status.equals("SUBMITTED")){
             this.status = "SUBMITTED";
         } else {
             throw new IllegalStateException("Blocked: Cannot submit from status SUBMITTED");
         }
+    }
+
+    public String auditLabel(){
+        return getClass().getSimpleName() + ":" + applicantName;
     }
 
 //     @Override
