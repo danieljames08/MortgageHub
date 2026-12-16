@@ -11,6 +11,9 @@ Each problem is solved in Java and JS, then compared. Times are for both languag
 | 7 | Is Prime | trial division up to the square root | O(sqrt n) / O(1) | done | done | -- | Divisors come in pairs, so stop at i * i <= n. Use a long i to avoid overflow. The guard n < 2 handles negatives. A boolean method must match its name. 1,000,000,007 takes about 31,623 steps instead of about 1e9. |
 | 7 | Reverse a Number | digit extraction (% 10, / 10) | O(d) / O(1), d = number of digits | done | done | -- | Java % keeps the sign, so negatives work without extra code. Trailing zeros drop out on their own. JS needs Math.trunc (not floor). Build rev as a long and return 0 on overflow. |
 | 7 | Sum of 1 to n (timed redo) | math formula n(n+1)/2 | O(1) / O(1) | done | done | 7:40 | int * int overflowed before widening to long. Cast first: (long) n * (n + 1) / 2. |
+| 8 | Find Max and Min | single pass, start from first element | O(n) / O(1) | done | skipped | -- | max = 0 fails on all-negative arrays; guard before arr[0]; throw in method, catch in caller |
+| 8 | Sum and Average | single pass; reuse sum() | O(n) / O(1) | done | done | -- | (double) cast before dividing; guard the divisor, not the sum; use unchecked exceptions for bad input |
+| 8 | Reverse Array in place | two pointers | O(n) / O(1) | done | __ | -- | use left < right, never != (even lengths cross); void works because the reference is shared |
 
 ## Patterns learned so far
 - **Running total and running product**: start a sum at 0 and a product at 1.
